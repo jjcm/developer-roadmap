@@ -2,12 +2,22 @@
 // The @astrojs/node standalone server serves all text assets uncompressed,
 // which roughly quadruples critical-path bytes (HTML + CSS + JS).
 // Run with: node server.mjs (after astro build)
+import { constants as zlibConstants } from 'node:zlib';
 import express from 'express';
 import compression from 'compression';
 import { handler as ssrHandler } from './dist/server/entry.mjs';
 
 const app = express();
-app.use(compression());
+app.use(
+  compression({
+    // Prefer brotli (~15-20% smaller than gzip on text) at a quality that
+    // is still cheap enough to run per-request.
+    enforceEncoding: 'br',
+    brotli: {
+      params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 5 },
+    },
+  }),
+);
 app.use(
   '/',
   // Same cache policy as the standalone adapter: hashed /_astro/ assets are
