@@ -25,6 +25,12 @@ export default defineConfig({
     server: {
       allowedHosts: ['roadmap.sh', 'port3k.kamranahmed.info'],
     },
+    build: {
+      // Pages were shipping two near-identical ~160KB Tailwind bundles
+      // (billing.css + _topicId_.css) as render-blocking CSS. A single
+      // shared stylesheet halves render-blocking CSS on every page.
+      cssCodeSplit: false,
+    },
   },
   markdown: {
     shikiConfig: {
