@@ -63,7 +63,9 @@ export default defineConfig({
   },
   output: 'hybrid',
   adapter: node({
-    mode: 'standalone',
+    // middleware mode so server.mjs can add gzip compression;
+    // the standalone server ships every text asset uncompressed.
+    mode: 'middleware',
   }),
   trailingSlash: 'never',
   integrations: [
