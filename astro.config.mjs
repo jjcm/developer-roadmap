@@ -61,6 +61,12 @@ export default defineConfig({
       ],
     ],
   },
+  build: {
+    // The only CSS is the shared Tailwind bundle (~29KB gzipped after
+    // dedupe + compression); inlining it removes two render-blocking
+    // requests from the critical chain on every page.
+    inlineStylesheets: 'always',
+  },
   output: 'hybrid',
   adapter: node({
     // middleware mode so server.mjs can add gzip compression;
