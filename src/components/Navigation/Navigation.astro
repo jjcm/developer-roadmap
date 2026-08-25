@@ -27,11 +27,11 @@ import { CourseAnnouncement } from '../SQLCourse/CourseAnnouncement';
 
       <!-- Desktop navigation items -->
       <div class='hidden gap-5 sm:flex sm:items-center'>
-        <NavigationDropdown client:load />
+        <NavigationDropdown client:idle />
         <a href='/get-started' class='text-gray-400 hover:text-white'>
           Start Here
         </a>
-        <RoadmapDropdownMenu client:load />
+        <RoadmapDropdownMenu client:idle />
         <a
           href='/ai'
           class='group relative mr-3 text-blue-300 hover:text-white'
