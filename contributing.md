@@ -6,24 +6,22 @@ First of all, thank you for considering to contribute. Please look at the detail
 - [Existing Roadmaps](#existing-roadmaps)
 - [Adding Projects](#adding-projects)
 - [Adding Content](#adding-content)
-  - [How To Structure Content](#how-to-structure-content)
 - [Guidelines](#guidelines)
 - [Good vs. Not So Good Contributions](#good-vs-not-so-good-contributions)
-- [Local Development](#local-development)
 
 ## New Roadmaps
 
 For new roadmaps, you can either:
 
-- Submit a roadmap by providing [a textual roadmap similar to this roadmap](https://gist.github.com/nilbuild/98758d2c73799b3a6ce17385e4c548a5) in an [issue](https://github.com/nilbuild/developer-roadmap/issues).
-- Create an interactive roadmap yourself using [our roadmap editor](https://draw.roadmap.sh/) & submit the link to that roadmap in an [issue](https://github.com/nilbuild/developer-roadmap/issues).
+- Submit a roadmap by providing [a textual roadmap similar to this roadmap](https://gist.github.com/kamranahmedse/98758d2c73799b3a6ce17385e4c548a5) in an [issue](https://github.com/kamranahmedse/developer-roadmap/issues).
+- Create an interactive roadmap yourself using [our roadmap editor](https://draw.roadmap.sh/) & submit the link to that roadmap in an [issue](https://github.com/kamranahmedse/developer-roadmap/issues).
 
 ## Existing Roadmaps
 
 For the existing roadmaps, please follow the details listed for the nature of contribution:
 
-- **Fixing Typos** — Make your changes in the [roadmap markdown file](https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps) and submit a [PR](https://github.com/nilbuild/developer-roadmap/pulls).
-- **Adding/Removing Nodes and Modifying Node Titles** — Please open an [issue](https://github.com/nilbuild/developer-roadmap/issues) with your suggestion.
+- **Fixing Typos** — Make your changes in the [roadmap markdown file](https://github.com/kamranahmedse/developer-roadmap/tree/master/src/data/roadmaps) and submit a [PR](https://github.com/kamranahmedse/developer-roadmap/pulls).
+- **Adding or Removing Nodes** — Please open an [issue](https://github.com/kamranahmedse/developer-roadmap/issues) with your suggestion.
 
 **Note:** Please note that our goal is **not to have the biggest list of items**. Our goal is to list items or skills most relevant today.
 
@@ -51,11 +49,10 @@ Have a look at this project to get an idea of [what we are looking for](https://
 
 ## Adding Content
 
-Find [the content directory inside the relevant roadmap](https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps). Please keep the following guidelines in mind when submitting content:
+Find [the content directory inside the relevant roadmap](https://github.com/kamranahmedse/developer-roadmap/tree/master/src/data/roadmaps). Please keep the following guidelines in mind when submitting content:
 
 - Content must be in English.
 - Maximum of 8 links per topic.
-- **No GeeksforGeeks links** — Links to geeksforgeeks.org are not accepted.
 - Follow the below style guide for content.
 
 Please note that we are intentionally keeping the content under the topic popup concise. You MUST always aim to explain the topic simply in a **single paragraph** or so and provide external resources where users can learn more about the topic.
@@ -82,7 +79,6 @@ Visit the following resources to learn more:
 - `@course@`
 - `@podcast@`
 - `@video@`
-- `@book@`
 
 It's important to add a valid type, this will help us categorize the content and display it properly on the roadmap. The order of the links based on type is same as above.
 
@@ -102,7 +98,7 @@ It's important to add a valid type, this will help us categorize the content and
 
 - <p><strong>Create a Single PR for Content Additions</strong></p>
 
-  If you are planning to contribute by adding content to the roadmaps, I recommend you to clone the repository, add content to the [content directory of the roadmap](./roadmaps/) and create a single PR to make it easier for me to review and merge the PR.
+  If you are planning to contribute by adding content to the roadmaps, I recommend you to clone the repository, add content to the [content directory of the roadmap](./src/data/roadmaps/) and create a single PR to make it easier for me to review and merge the PR.
 
 - <p><strong>Write meaningful commit messages</strong><br/>
 
@@ -128,21 +124,6 @@ It's important to add a valid type, this will help us categorize the content and
 - Non-English content.
 - PR's that don't follow our style guide, have no description, and a default title.
 - Links to your own blog articles.
-
-## Working Locally
-
-This repository only holds the roadmap content, so there is no app to run. Clone
-it, edit the markdown and open a PR:
-
-```bash
-git clone git@github.com:nilbuild/developer-roadmap.git --depth 1
-cd developer-roadmap
-```
-
-Content lives in `roadmaps/<roadmap-slug>/content/<topic-slug>@<node-id>.md`. Keep
-the file name as it is, the node id is what ties the file to a topic on the
-roadmap. Once your PR is merged, the content is synced to the website
-automatically.
 
 ***
 
