@@ -2,7 +2,7 @@ name: Clears Frontend Cloudfront Cache
 on:
   workflow_dispatch:
 jobs:
-  cloudfront_fe_cache:
+  aws_costs:
     runs-on: ubuntu-latest
     steps:
       - name: Clear Cloudfront Caching
