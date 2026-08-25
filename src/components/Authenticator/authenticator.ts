@@ -103,6 +103,9 @@ export function handleAuthRequired() {
   }
 }
 
-window.setTimeout(() => {
-  handleAuthRequired();
-}, 0);
+// Guard: this module is now reachable from server-rendered island wrappers.
+if (typeof window !== 'undefined') {
+  window.setTimeout(() => {
+    handleAuthRequired();
+  }, 0);
+}

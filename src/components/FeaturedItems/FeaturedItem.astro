@@ -1,6 +1,6 @@
 ---
 import AstroIcon from '../AstroIcon.astro';
-import { MarkFavorite } from './MarkFavorite';
+import { MarkFavoriteIsland } from './MarkFavoriteIsland';
 export interface FeaturedItemType {
   isUpcoming?: boolean;
   isNew?: boolean;
@@ -35,12 +35,12 @@ const {
 
   {
     allowBookmark && (
-      <MarkFavorite
+      <MarkFavoriteIsland
         resourceId={url.split('/').pop()!}
         resourceType={
           url.includes('best-practices') ? 'best-practice' : 'roadmap'
         }
-        client:only='react'
+        client:idle
       />
     )
   }

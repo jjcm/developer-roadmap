@@ -53,4 +53,7 @@ function bindEvents() {
     });
 }
 
-bindEvents();
+// Guard: this module is now reachable from server-rendered island wrappers.
+if (typeof document !== 'undefined') {
+  bindEvents();
+}
